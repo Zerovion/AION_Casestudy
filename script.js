@@ -203,7 +203,7 @@ const counterObs = new IntersectionObserver(entries => {
     }
   });
 }, { threshold: 0.5 });
-document.querySelectorAll('.hm-num, .hm-num-sm').forEach(el => {
+document.querySelectorAll('.hm-num, .hm-num-sm, .vs-num').forEach(el => {
   if (el.dataset.target) counterObs.observe(el);
 });
 

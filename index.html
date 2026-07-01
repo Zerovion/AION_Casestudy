@@ -29,6 +29,7 @@
     </div>
     <div class="nav-links">
       <a href="#problem">Problem</a>
+      <a href="#audience">Audience</a>
       <a href="#architecture">System</a>
       <a href="#results">Results</a>
       <a href="#roadmap">Roadmap</a>
@@ -156,10 +157,96 @@
   </div>
 </section>
 
+<!-- ═══════════════════════════════════════ WHO IS THIS FOR ═══ -->
+<section class="section" id="audience" data-bg="navy">
+  <div class="container">
+    <div class="s-eyebrow reveal-up">02 / WHO IS THIS FOR</div>
+    <h2 class="reveal-up delay-1">Built for anyone deploying<br>sensors at scale.</h2>
+    <p class="section-intro reveal-up delay-2">AION solves a problem that appears across industries — anywhere a large sensor network needs to stay accurate, energy-efficient, and self-sufficient without constant human intervention.</p>
+
+    <div class="audience-grid">
+
+      <div class="audience-card holo-card reveal-card" data-delay="0">
+        <div class="au-icon">🏭</div>
+        <div class="au-type">Industrial / Smart Factory</div>
+        <h3>Factory & Plant Managers</h3>
+        <p class="au-pain"><span class="pain-tag">PAIN</span> Equipment failures go undetected until costly downtime. Fixed sensors miss anomalies or drain batteries in low-risk zones.</p>
+        <div class="au-divider"></div>
+        <p class="au-gain"><span class="gain-tag">HOW AION HELPS</span> Sensors near machinery sample faster when vibration/heat risk rises. Idle zones sleep and save power. A dead sensor auto-wakes neighbours — no gap, no manual fix.</p>
+      </div>
+
+      <div class="audience-card holo-card reveal-card" data-delay="100">
+        <div class="au-icon">🌿</div>
+        <div class="au-type">Environmental Monitoring</div>
+        <h3>Environmental Agencies & NGOs</h3>
+        <p class="au-pain"><span class="pain-tag">PAIN</span> Large outdoor sensor arrays (forests, rivers, air quality) run for months on battery. Uniform sampling drains power fast, and missed pollution spikes cause regulatory failures.</p>
+        <div class="au-divider"></div>
+        <p class="au-gain"><span class="gain-tag">HOW AION HELPS</span> Risk-based sampling boosts frequency only when readings deviate. 20–40% energy saved extends field deployment life. Federated learning shares patterns across remote sites privately.</p>
+      </div>
+
+      <div class="audience-card holo-card reveal-card" data-delay="200">
+        <div class="au-icon">🏙️</div>
+        <div class="au-type">Smart Cities & Infrastructure</div>
+        <h3>City Planners & IoT Platform Teams</h3>
+        <p class="au-pain"><span class="pain-tag">PAIN</span> City-scale sensor networks (flood detection, air quality, intrusion) are expensive to maintain. A flooded street sensor dying means a blind spot until a technician shows up.</p>
+        <div class="au-divider"></div>
+        <p class="au-gain"><span class="gain-tag">HOW AION HELPS</span> Self-healing coverage means the network patches itself. The RL agent prioritises high-risk zones automatically — no manual reconfig needed when conditions change.</p>
+      </div>
+
+      <div class="audience-card holo-card reveal-card" data-delay="300">
+        <div class="au-icon">🔬</div>
+        <div class="au-type">Research & Academia</div>
+        <h3>IoT & AI Researchers</h3>
+        <p class="au-pain"><span class="pain-tag">PAIN</span> Testing new sensor management policies on real hardware is expensive, slow, and hard to reproduce. Baselines are inconsistent across papers.</p>
+        <div class="au-divider"></div>
+        <p class="au-gain"><span class="gain-tag">HOW AION HELPS</span> The digital twin provides a clean, reproducible simulation environment. All phases benchmarked on identical conditions — easy to extend, fork, or compare against new approaches.</p>
+      </div>
+
+      <div class="audience-card holo-card reveal-card" data-delay="400">
+        <div class="au-icon">🛡️</div>
+        <div class="au-type">Security & Surveillance</div>
+        <h3>Security Operations Teams</h3>
+        <p class="au-pain"><span class="pain-tag">PAIN</span> Perimeter security sensors running 24/7 at full rate burn through batteries and generate noise. Operators can't watch 100 sensor feeds at once.</p>
+        <div class="au-divider"></div>
+        <p class="au-gain"><span class="gain-tag">HOW AION HELPS</span> Intrusion events trigger boosted sampling in the affected zone instantly. Low-risk perimeters sleep and save power. Anomaly prediction surfaces risk before an event is confirmed.</p>
+      </div>
+
+      <div class="audience-card holo-card reveal-card" data-delay="500">
+        <div class="au-icon">🌾</div>
+        <div class="au-type">Agriculture & Precision Farming</div>
+        <h3>AgTech Companies & Farmers</h3>
+        <p class="au-pain"><span class="pain-tag">PAIN</span> Soil, moisture, and pest sensors spread across large fields struggle with battery life. Uniform polling misses the fast-moving conditions that matter most.</p>
+        <div class="au-divider"></div>
+        <p class="au-gain"><span class="gain-tag">HOW AION HELPS</span> Adaptive sampling concentrates network attention on fields showing stress signals. Energy savings extend deployment between maintenance visits — critical in remote locations.</p>
+      </div>
+
+    </div>
+
+    <!-- Value summary strip -->
+    <div class="value-strip reveal-up delay-3">
+      <div class="vs-item">
+        <div class="vs-num" data-target="93" data-suffix="%">0%</div>
+        <div class="vs-label">Detection rate — best in class across all tested approaches</div>
+      </div>
+      <div class="vs-sep"></div>
+      <div class="vs-item">
+        <div class="vs-num" data-target="40" data-suffix="%">0%</div>
+        <div class="vs-label">Energy saved — meaning longer field life, fewer maintenance visits</div>
+      </div>
+      <div class="vs-sep"></div>
+      <div class="vs-item">
+        <div class="vs-num">0ms</div>
+        <div class="vs-label">Manual intervention needed when a sensor dies — self-healing handles it</div>
+      </div>
+    </div>
+
+  </div>
+</section>
+
 <!-- ═══════════════════════════════════════ ARCHITECTURE ═══ -->
 <section class="section" id="architecture" data-bg="navy">
   <div class="container">
-    <div class="s-eyebrow reveal-up">02 / SYSTEM ARCHITECTURE</div>
+    <div class="s-eyebrow reveal-up">03 / SYSTEM ARCHITECTURE</div>
     <h2 class="reveal-up delay-1">Six engines.<br>One feedback loop.</h2>
 
     <!-- Animated pipeline -->
