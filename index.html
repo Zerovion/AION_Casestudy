@@ -1,0 +1,427 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>AION — Autonomous Intelligent Optimizing Network</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;700;800&family=Inter:ital,wght@0,300;0,400;0,500;0,600;0,700;1,400&display=swap" rel="stylesheet">
+<script src="https://cdnjs.cloudflare.com/ajax/libs/Chart.js/4.4.0/chart.umd.min.js"></script>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<!-- Custom cursor -->
+<div id="cursor"></div>
+<div id="cursorTrail"></div>
+
+<!-- Scroll progress -->
+<div id="scrollProgress"></div>
+
+<!-- Neural network canvas (fixed bg) -->
+<canvas id="neuralBg"></canvas>
+
+<!-- NAV -->
+<nav id="navbar">
+  <div class="nav-inner">
+    <div class="nav-brand">
+      <span class="brand-word">AION</span><span class="brand-dot">●</span>
+    </div>
+    <div class="nav-links">
+      <a href="#problem">Problem</a>
+      <a href="#architecture">System</a>
+      <a href="#results">Results</a>
+      <a href="#roadmap">Roadmap</a>
+    </div>
+    <div class="nav-live">
+      <span class="live-dot"></span>
+      <span id="navTick">TICK 000000</span>
+    </div>
+  </div>
+</nav>
+
+<!-- ═══════════════════════════════════════ HERO ═══ -->
+<section class="hero" id="hero">
+  <div class="hero-scan"></div>
+  <div class="hero-inner">
+    <div class="hero-eyebrow">
+      <span class="eyebrow-tag">RESEARCH PROTOTYPE</span>
+      <span class="eyebrow-sep">·</span>
+      <span class="eyebrow-tag">AUTONOMOUS SYSTEMS</span>
+      <span class="eyebrow-sep">·</span>
+      <span class="eyebrow-tag">SOFTWARE-FIRST IOT</span>
+    </div>
+
+    <h1 class="hero-title" id="heroTitle">
+      <span class="glitch" data-text="AION">AION</span>
+    </h1>
+
+    <p class="hero-sub">Autonomous Intelligent Optimizing Network</p>
+    <p class="hero-desc" id="heroDesc"></p>
+
+    <div class="hero-metrics">
+      <div class="hm-card">
+        <svg class="gauge-svg" viewBox="0 0 120 70" id="gauge1">
+          <path d="M10 65 A 50 50 0 0 1 110 65" fill="none" stroke="rgba(255,255,255,0.07)" stroke-width="8" stroke-linecap="round"/>
+          <path d="M10 65 A 50 50 0 0 1 110 65" fill="none" stroke="url(#gaugeGrad)" stroke-width="8" stroke-linecap="round" stroke-dasharray="157" stroke-dashoffset="157" id="gaugePath1"/>
+          <defs><linearGradient id="gaugeGrad" x1="0%" y1="0%" x2="100%" y2="0%"><stop offset="0%" stop-color="#00c9ff"/><stop offset="100%" stop-color="#00e676"/></linearGradient></defs>
+        </svg>
+        <div class="hm-num" data-target="93.0" data-suffix="%">0%</div>
+        <div class="hm-label">Best Detection Rate</div>
+        <div class="hm-sub">Federated Learning</div>
+      </div>
+      <div class="hm-divider"></div>
+      <div class="hm-stat"><div class="hm-num-sm" data-target="40" data-suffix="%">0%</div><div class="hm-label">Energy Saved</div></div>
+      <div class="hm-divider"></div>
+      <div class="hm-stat"><div class="hm-num-sm" data-target="100" data-suffix="">0</div><div class="hm-label">Simulated Sensors</div></div>
+      <div class="hm-divider"></div>
+      <div class="hm-stat"><div class="hm-num-sm" data-target="5" data-suffix="/6">0/6</div><div class="hm-label">Phases Complete</div></div>
+    </div>
+
+    <div class="hero-scroll-cue">
+      <span>SENSE · LEARN · PREDICT · OPTIMIZE · HEAL · RECONFIGURE</span>
+      <div class="scroll-arrow"><div class="arrow-inner"></div></div>
+    </div>
+  </div>
+</section>
+
+<!-- ═══════════════════════════════════════ SUMMARY ═══ -->
+<section class="section" id="summary" data-bg="navy">
+  <div class="container">
+    <div class="s-eyebrow reveal-up">00 / EXECUTIVE SUMMARY</div>
+    <div class="summary-layout">
+      <div class="summary-left">
+        <h2 class="reveal-up delay-1">A sensor network<br>that rewires its<br><em>own behaviour.</em></h2>
+        <p class="reveal-up delay-2">Traditional IoT is passive — fixed sampling rates, no awareness of what matters. AION treats the network itself as the thing to be optimized. Every sensor's sample rate, sleep state, and priority is a live decision made by AI, continuously, based on what the network is currently seeing.</p>
+        <p class="reveal-up delay-3">Built software-first — a deliberate choice to validate AI logic before committing to hardware — AION runs a digital twin of 100 sensors across 1km × 1km, tracking fire, flood, intrusion, and pollution.</p>
+      </div>
+      <div class="summary-right">
+        <div class="summary-cards">
+          <div class="glass-card reveal-card" data-delay="0">
+            <div class="gc-icon">🎯</div>
+            <div class="gc-label">Core Bet</div>
+            <p>A trained RL agent outperforms hand-coded rules, and federated training across networks beats any single network.</p>
+          </div>
+          <div class="glass-card reveal-card" data-delay="100">
+            <div class="gc-icon">⚡</div>
+            <div class="gc-label">Target Use</div>
+            <p>Large-area environmental and safety monitoring where battery life and detection accuracy trade against each other.</p>
+          </div>
+          <div class="glass-card reveal-card" data-delay="200">
+            <div class="gc-icon">🔒</div>
+            <div class="gc-label">Status</div>
+            <p>Phases 1–5 proven and benchmarked. Phase 6 hardware deferred until the software is validated.</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ═══════════════════════════════════════ PROBLEM ═══ -->
+<section class="section section-dark" id="problem" data-bg="dark">
+  <div class="container">
+    <div class="s-eyebrow reveal-up">01 / PROBLEM</div>
+    <h2 class="reveal-up delay-1">Fixed-rate sensing<br>fails in two directions.</h2>
+
+    <div class="problem-grid">
+      <div class="problem-card holo-card reveal-card" data-delay="0">
+        <div class="pc-glow" style="--glow:#ff4d4d"></div>
+        <div class="pc-num">01</div>
+        <div class="pc-icon">⚡</div>
+        <h3>Energy is wasted uniformly</h3>
+        <p>A sensor in a quiet field burns the same battery as one next to an active fire. No concept of "this location matters right now."</p>
+      </div>
+      <div class="problem-card holo-card reveal-card" data-delay="120">
+        <div class="pc-glow" style="--glow:#ffb800"></div>
+        <div class="pc-num">02</div>
+        <div class="pc-icon">⚠</div>
+        <h3>Detection lags behind events</h3>
+        <p>Fast enough to catch emergencies wastes power in calm periods. Slow enough to save power misses fast-developing threats.</p>
+      </div>
+      <div class="problem-card holo-card reveal-card" data-delay="240">
+        <div class="pc-glow" style="--glow:#d945ff"></div>
+        <div class="pc-num">03</div>
+        <div class="pc-icon">✕</div>
+        <h3>Dead sensors create blind spots</h3>
+        <p>Without coordination between neighbours, one battery failure creates a permanent coverage gap until someone intervenes manually.</p>
+      </div>
+    </div>
+
+    <div class="reframe-block reveal-up delay-3">
+      <div class="rf-line"></div>
+      <p>Traditional IoT asks: <span class="rf-old">"What is happening?"</span></p>
+      <p>AION asks: <span class="rf-new">"How should I change myself to perform better?"</span></p>
+    </div>
+  </div>
+</section>
+
+<!-- ═══════════════════════════════════════ ARCHITECTURE ═══ -->
+<section class="section" id="architecture" data-bg="navy">
+  <div class="container">
+    <div class="s-eyebrow reveal-up">02 / SYSTEM ARCHITECTURE</div>
+    <h2 class="reveal-up delay-1">Six engines.<br>One feedback loop.</h2>
+
+    <!-- Animated pipeline -->
+    <div class="pipeline-wrap reveal-up delay-2">
+      <div class="pipeline" id="pipeline">
+        <div class="pipe-node" data-color="#8090b0">
+          <div class="pn-dot"></div>
+          <div class="pn-label">Sensors</div>
+          <div class="pn-sub">100 nodes</div>
+        </div>
+        <div class="pipe-arrow"><canvas class="particle-arrow" data-color="#00c9ff"></canvas></div>
+        <div class="pipe-node" data-color="#00c9ff">
+          <div class="pn-dot"></div>
+          <div class="pn-label">Risk Score</div>
+          <div class="pn-sub">XGBoost-class</div>
+        </div>
+        <div class="pipe-arrow"><canvas class="particle-arrow" data-color="#00c9ff"></canvas></div>
+        <div class="pipe-node" data-color="#00c9ff">
+          <div class="pn-dot"></div>
+          <div class="pn-label">Adaptive Hz</div>
+          <div class="pn-sub">0.1 → 10 Hz</div>
+        </div>
+        <div class="pipe-arrow"><canvas class="particle-arrow" data-color="#d945ff"></canvas></div>
+        <div class="pipe-node" data-color="#d945ff">
+          <div class="pn-dot"></div>
+          <div class="pn-label">RL Agent</div>
+          <div class="pn-sub">PPO / FedAvg</div>
+        </div>
+        <div class="pipe-arrow"><canvas class="particle-arrow" data-color="#ffb800"></canvas></div>
+        <div class="pipe-node" data-color="#ffb800">
+          <div class="pn-dot"></div>
+          <div class="pn-label">Actions</div>
+          <div class="pn-sub">Boost/Hold/Save</div>
+        </div>
+        <div class="pipe-arrow"><canvas class="particle-arrow" data-color="#00e676"></canvas></div>
+        <div class="pipe-node" data-color="#00e676">
+          <div class="pn-dot"></div>
+          <div class="pn-label">Self-Heal</div>
+          <div class="pn-sub">Score 0–100</div>
+        </div>
+      </div>
+      <div class="feedback-label">↺ learn again</div>
+    </div>
+
+    <div class="engine-grid">
+      <div class="engine-card holo-card reveal-card" data-delay="0"><span class="en-num">01</span><h4>Environment Understanding</h4><p>XGBoost-class risk scoring converts raw readings into per-zone risk values — the network's situational awareness.</p></div>
+      <div class="engine-card holo-card reveal-card" data-delay="80"><span class="en-num">02</span><h4>Adaptive Sampling</h4><p>Smoothly scales each sensor 0.1 Hz idle → 10 Hz emergency. No hard thresholds — continuous proportional response.</p></div>
+      <div class="engine-card holo-card reveal-card" data-delay="160"><span class="en-num">03</span><h4>Sensor Importance</h4><p>Coverage uniqueness + detection history → sleep/wake policy. Saved 20–40% energy without sacrificing detection.</p></div>
+      <div class="engine-card holo-card reveal-card" data-delay="240"><span class="en-num">04</span><h4>RL Controller</h4><p>PPO agent trained 200k steps over Discrete(5) actions. First approach to hold 100% coverage stability across all eval episodes.</p></div>
+      <div class="engine-card holo-card reveal-card" data-delay="320"><span class="en-num">05</span><h4>Federated Learning</h4><p>FedAvg aggregates policy updates across 3 independent client networks. No raw sensor data ever leaves a client.</p></div>
+      <div class="engine-card holo-card reveal-card" data-delay="400"><span class="en-num">06</span><h4>Self-Healing</h4><p>Tracks a 0–100 health score per sensor. On failure, auto-wakes neighbours to close the coverage gap instantly.</p></div>
+    </div>
+  </div>
+</section>
+
+<!-- ═══════════════════════════════════════ RESULTS ═══ -->
+<section class="section section-dark" id="results" data-bg="dark">
+  <div class="container">
+    <div class="s-eyebrow reveal-up">03 / RESULTS</div>
+    <h2 class="reveal-up delay-1">Each phase beat<br>the one before it.</h2>
+    <p class="section-intro reveal-up delay-2">Detection rate measured across 5 evaluation episodes per agent, identical event conditions, same digital twin.</p>
+
+    <div class="results-layout">
+      <div class="results-bars reveal-up delay-2">
+        <div class="rbar-row" data-pct="70" data-color="#4a5478">
+          <div class="rbar-meta"><span>Baseline (No AI)</span><strong>70%</strong></div>
+          <div class="rbar-track"><div class="rbar-fill"></div></div>
+        </div>
+        <div class="rbar-row" data-pct="87" data-color="#8090b0">
+          <div class="rbar-meta"><span>Rule-based (P2+3)</span><strong>87%</strong></div>
+          <div class="rbar-track"><div class="rbar-fill"></div></div>
+        </div>
+        <div class="rbar-row" data-pct="87" data-color="#00c9ff">
+          <div class="rbar-meta"><span>Heuristic Agent</span><strong>87.0%</strong></div>
+          <div class="rbar-track"><div class="rbar-fill"></div></div>
+        </div>
+        <div class="rbar-row" data-pct="90.3" data-color="#d945ff">
+          <div class="rbar-meta"><span>PPO Trained (P4)</span><strong>90.3%</strong></div>
+          <div class="rbar-track"><div class="rbar-fill"></div></div>
+        </div>
+        <div class="rbar-row best" data-pct="93" data-color="#00e676">
+          <div class="rbar-meta"><span>Federated (P5) ★ BEST</span><strong>93.0%</strong></div>
+          <div class="rbar-track"><div class="rbar-fill"></div></div>
+        </div>
+      </div>
+
+      <div class="results-chart reveal-card" data-delay="100">
+        <canvas id="fedChart" height="280"></canvas>
+      </div>
+    </div>
+
+    <div class="insight-card reveal-up delay-3">
+      <div class="ic-pulse"></div>
+      <div class="ic-tag">KEY INSIGHT</div>
+      <p>The trained PPO agent held <strong>100% coverage stability</strong> across all 5 evaluation episodes — the heuristic failed in 2 of 5. Federated learning then closed a further gap by averaging updates across 3 independently-trained networks, reaching 93.0% without any client sharing raw data.</p>
+    </div>
+  </div>
+</section>
+
+<!-- ═══════════════════════════════════════ BEFORE/AFTER ═══ -->
+<section class="section" id="beforeafter" data-bg="navy">
+  <div class="container">
+    <div class="s-eyebrow reveal-up">04 / BEFORE → AFTER</div>
+    <h2 class="reveal-up delay-1">What changes when<br>the network manages itself.</h2>
+
+    <div class="ba-grid">
+      <div class="ba-col ba-before-col reveal-card" data-delay="0">
+        <div class="ba-head">Fixed-Rate (Phase 1)</div>
+        <div class="ba-item"><div class="bi-label">Detection rate</div><div class="bi-val bad">~70%</div></div>
+        <div class="ba-item"><div class="bi-label">Energy</div><div class="bi-val bad">Constant, uniform waste</div></div>
+        <div class="ba-item"><div class="bi-label">Sensor failure</div><div class="bi-val bad">Permanent blind spot</div></div>
+        <div class="ba-item"><div class="bi-label">Decision-making</div><div class="bi-val bad">None — static config</div></div>
+        <div class="ba-item"><div class="bi-label">Multi-network</div><div class="bi-val bad">Not possible</div></div>
+      </div>
+      <div class="ba-arrow-col reveal-up delay-2">
+        <div class="ba-arrow">→</div>
+      </div>
+      <div class="ba-col ba-after-col reveal-card" data-delay="150">
+        <div class="ba-head">AION (Phase 4+5)</div>
+        <div class="ba-item"><div class="bi-label">Detection rate</div><div class="bi-val good">93.0%</div></div>
+        <div class="ba-item"><div class="bi-label">Energy</div><div class="bi-val good">20–40% reduced</div></div>
+        <div class="ba-item"><div class="bi-label">Sensor failure</div><div class="bi-val good">Auto-healed instantly</div></div>
+        <div class="ba-item"><div class="bi-label">Decision-making</div><div class="bi-val good">Continuous, learned</div></div>
+        <div class="ba-item"><div class="bi-label">Multi-network</div><div class="bi-val good">Federated, private</div></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ═══════════════════════════════════════ ROADMAP ═══ -->
+<section class="section section-dark" id="roadmap" data-bg="dark">
+  <div class="container">
+    <div class="s-eyebrow reveal-up">05 / ROADMAP</div>
+    <h2 class="reveal-up delay-1">Software-first.<br>Hardware when it's earned.</h2>
+  </div>
+  <div class="phases-scroll-wrap">
+    <div class="phases-track" id="phasesTrack">
+      <div class="phase-card done holo-card">
+        <div class="ph-status">✓ COMPLETE</div>
+        <div class="ph-num">01</div>
+        <h3>Digital Twin</h3>
+        <p>100 virtual sensors, environment + event simulation across 1km × 1km field.</p>
+        <div class="ph-result">Baseline ~70%</div>
+      </div>
+      <div class="phase-card done holo-card">
+        <div class="ph-status">✓ COMPLETE</div>
+        <div class="ph-num">02</div>
+        <h3>Adaptive Sampling</h3>
+        <p>Risk-based dynamic Hz per sensor. Network learns to pay attention where it matters.</p>
+        <div class="ph-result">~87% detection</div>
+      </div>
+      <div class="phase-card done holo-card">
+        <div class="ph-status">✓ COMPLETE</div>
+        <div class="ph-num">03</div>
+        <h3>Importance Engine</h3>
+        <p>Coverage uniqueness + detection history → intelligent sleep/wake decisions.</p>
+        <div class="ph-result">20–40% energy saved</div>
+      </div>
+      <div class="phase-card done holo-card">
+        <div class="ph-status">✓ COMPLETE</div>
+        <div class="ph-num">04</div>
+        <h3>RL Controller</h3>
+        <p>PPO agent trained 200k steps. First system to hold 100% coverage stability under eval.</p>
+        <div class="ph-result">90.3% detection</div>
+      </div>
+      <div class="phase-card done holo-card">
+        <div class="ph-status">✓ COMPLETE</div>
+        <div class="ph-num">05</div>
+        <h3>Federated Learning</h3>
+        <p>FedAvg across 3 independent networks. Privacy-preserving and beats single-network training.</p>
+        <div class="ph-result">93.0% — best result</div>
+      </div>
+      <div class="phase-card active holo-card">
+        <div class="ph-status active-status">⬡ IN PROGRESS</div>
+        <div class="ph-num">4+</div>
+        <h3>Multi-Agent RL</h3>
+        <p>Shared policy, per-sensor independent actions. Each of 100 sensors acts as its own agent.</p>
+        <div class="ph-result">Training — eval pending</div>
+      </div>
+      <div class="phase-card locked holo-card">
+        <div class="ph-status locked-status">⊘ YEAR 4</div>
+        <div class="ph-num">06</div>
+        <h3>Physical Hardware</h3>
+        <p>ESP32 edge nodes · Jetson Orin Nano inference · LoRaWAN long-range comms.</p>
+        <div class="ph-result">Sim-to-real transfer</div>
+      </div>
+    </div>
+    <div class="phases-fade-right"></div>
+  </div>
+  <div class="container">
+    <div class="phase-drag-hint reveal-up delay-3">← drag to explore phases →</div>
+  </div>
+</section>
+
+<!-- ═══════════════════════════════════════ SWOT ═══ -->
+<section class="section" id="swot" data-bg="navy">
+  <div class="container">
+    <div class="s-eyebrow reveal-up">06 / HONEST ASSESSMENT</div>
+    <h2 class="reveal-up delay-1">Where this stands, plainly.</h2>
+    <div class="swot-grid">
+      <div class="swot-card s holo-card reveal-card" data-delay="0">
+        <div class="sw-corner">S</div>
+        <h4>Strengths</h4>
+        <ul>
+          <li>Working RL pipeline with measured, reproducible results</li>
+          <li>Federated learning proven to outperform single-network training</li>
+          <li>Self-healing eliminates manual intervention for sensor failure</li>
+          <li>Software-first — zero hardware cost to iterate AI logic</li>
+        </ul>
+      </div>
+      <div class="swot-card w holo-card reveal-card" data-delay="100">
+        <div class="sw-corner">W</div>
+        <h4>Limitations</h4>
+        <ul>
+          <li>All results are simulation-only — no physical validation yet</li>
+          <li>Multi-agent RL unvalidated — training in progress</li>
+          <li>Anomaly prediction not benchmarked against ground truth</li>
+          <li>Federated clients are IID — real deployments would diverge</li>
+        </ul>
+      </div>
+      <div class="swot-card o holo-card reveal-card" data-delay="200">
+        <div class="sw-corner">O</div>
+        <h4>Opportunities</h4>
+        <ul>
+          <li>Hardware phase validates sim-to-real transfer</li>
+          <li>Per-sensor multi-agent control could push past 93%</li>
+          <li>Non-IID federated sim would better match real deployments</li>
+          <li>Open architecture — policy transferable to other sensor domains</li>
+        </ul>
+      </div>
+      <div class="swot-card t holo-card reveal-card" data-delay="300">
+        <div class="sw-corner">T</div>
+        <h4>Risks</h4>
+        <ul>
+          <li>Sim-to-real gap — physical noise may not match simulation</li>
+          <li>RL policies can be brittle outside training distribution</li>
+          <li>LoRaWAN range and interference untested at this stage</li>
+        </ul>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ═══════════════════════════════════════ REFLECTION ═══ -->
+<section class="section section-dark" id="reflection" data-bg="dark">
+  <div class="container narrow">
+    <div class="s-eyebrow reveal-up">07 / REFLECTION</div>
+    <h2 class="reveal-up delay-1">What this proved.</h2>
+    <p class="big-quote reveal-up delay-2">"Building AION end-to-end — from a hand-coded heuristic up through a trained RL agent to a federated multi-network system — was less about any single number and more about the discipline of comparing each new approach against a clean baseline before trusting it."</p>
+    <p class="body-text reveal-up delay-3">The 90.3% → 93.0% jump from single-network PPO to federated learning only meant something because the same digital twin, same event distribution, and same evaluation protocol were held constant across every phase. The decision to stay software-only until Year 4 was deliberate: cheaper to find out a policy doesn't generalize in simulation than after burning hardware budget.</p>
+  </div>
+</section>
+
+<footer class="footer">
+  <div class="container">
+    <div class="footer-inner">
+      <div class="footer-brand">AION<span class="brand-dot">●</span></div>
+      <div class="footer-copy">v2.0 · Phases 1–5 Complete · 100-node Digital Twin · Software-first until Year 4</div>
+    </div>
+  </div>
+</footer>
+
+<script src="script.js"></script>
+</body>
+</html>
